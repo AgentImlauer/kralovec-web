@@ -1,0 +1,970 @@
+export type Locale = 'en' | 'uk' | 'pl' | 'de' | 'fr' | 'es' | 'it'
+
+export const defaultLocale: Locale = 'en'
+
+// 语言切换按钮上显示的简称
+export const locales: Record<Locale, string> = {
+  en: 'EN',
+  uk: 'УКР',
+  pl: 'PL',
+  de: 'DE',
+  fr: 'FR',
+  es: 'ES',
+  it: 'IT',
+}
+
+// 所有文案（占位内容，之后可逐条替换为真实资料）
+export const messages: Record<Locale, Record<string, string>> = {
+  // ============================ ENGLISH ============================
+  en: {
+    'nav.about': 'About',
+    'nav.process': 'How It Works',
+    'nav.products': 'Products',
+    'nav.whyus': 'Why Us',
+    'nav.markets': 'Markets',
+    'nav.contact': 'Contact',
+    'nav.inquiry': 'Send Inquiry',
+
+    'hero.badge': 'Poland-based · Trading China ↔ Europe',
+    'hero.title': 'Your bridge from',
+    'hero.titleAccent': 'China to Europe',
+    'hero.subtitle':
+      'Kralovec AI sources products across Hong Kong, Macao and mainland China, imports them into Europe, and delivers to your door. You place the order — we handle purchasing, shipping, customs and delivery.',
+    'hero.cta1': 'Send an Inquiry',
+    'hero.cta2': 'See How It Works',
+    'hero.stat1': '12 markets',
+    'hero.stat2': 'Customs handled',
+    'hero.stat3': 'European entity',
+
+    'band.title': 'One partner, from factory to your door',
+    'band.subtitle':
+      'We handle sourcing, quality, shipping and customs — you focus on selling.',
+
+    'about.tag': 'About Kralovec',
+    'about.title': 'A European importer you can rely on',
+    'about.desc':
+      'Kralovec AI is an AI-powered trading company based in Poznań, Poland. We source quality products across Hong Kong, Macao and mainland China and import them into the European market. Our clients order from us, and we take care of everything in between — supplier selection, purchasing, international shipping, customs clearance and final delivery.',
+    'about.point1': 'Registered European company with local invoicing',
+    'about.point2': 'Direct relationships with verified Chinese factories',
+    'about.point3': 'One partner from order to delivery',
+
+    'process.tag': 'How It Works',
+    'process.title': 'From your order to your door',
+    'process.subtitle': 'A simple four-step process — you focus on selling, we handle the supply.',
+    'process.s1.title': 'You send an inquiry',
+    'process.s1.desc':
+      'Tell us what products you need, quantities and target specifications. No account or commitment required.',
+    'process.s2.title': 'We source in China',
+    'process.s2.desc':
+      'We find verified suppliers, negotiate the best price, check quality and confirm samples before ordering.',
+    'process.s3.title': 'We import & clear customs',
+    'process.s3.desc':
+      'We arrange international shipping and handle all import formalities and customs clearance into the EU.',
+    'process.s4.title': 'We deliver in Europe',
+    'process.s4.desc':
+      'Goods arrive at our European base and are delivered to you — ready to sell, with all paperwork in order.',
+
+    'products.tag': 'What We Source',
+    'products.title': 'Product categories we handle',
+    'products.subtitle':
+      'A wide range of Chinese products for European buyers. If you don’t see your category, just ask.',
+    'products.c1.title': 'Electronics & Gadgets',
+    'products.c1.desc': 'Consumer electronics, accessories, small appliances and smart devices.',
+    'products.c2.title': 'Home & Living',
+    'products.c2.desc': 'Furniture, kitchenware, décor and everyday household products.',
+    'products.c3.title': 'Industrial Supplies',
+    'products.c3.desc': 'Tools, hardware, components and equipment for business use.',
+    'products.c4.title': 'Auto Parts & Accessories',
+    'products.c4.desc': 'Replacement parts, accessories and aftermarket components.',
+    'products.c5.title': 'Textiles & Apparel',
+    'products.c5.desc': 'Clothing, fabrics, bags and promotional textile products.',
+    'products.c6.title': 'Custom & OEM',
+    'products.c6.desc': 'Custom-manufactured and private-label products made to your spec.',
+    'products.note': 'Looking for something specific? Send us your product list and we’ll quote it.',
+
+    'whyus.tag': 'Why Kralovec',
+    'whyus.title': 'Why buyers choose us',
+    'whyus.subtitle': 'The advantages of importing through a trusted European partner.',
+    'whyus.f1.title': 'European legal entity',
+    'whyus.f1.desc':
+      'Buy from a registered EU company with local contracts and invoicing — no dealing with unfamiliar overseas terms.',
+    'whyus.f2.title': 'Customs & import handled',
+    'whyus.f2.desc':
+      'We take care of shipping, import formalities and customs clearance, so goods reach you ready to sell.',
+    'whyus.f3.title': 'Quality control',
+    'whyus.f3.desc':
+      'Factory verification, sample approval and inspection before shipment protect you from surprises.',
+    'whyus.f4.title': 'Flexible & multilingual',
+    'whyus.f4.desc':
+      'A multilingual team, flexible order quantities and clear communication in your language.',
+
+    'markets.tag': 'Where We Deliver',
+    'markets.title': 'Serving buyers across Europe',
+    'markets.subtitle':
+      'Our largest markets today — and we ship to more of Europe every year.',
+    'markets.ua': 'Ukraine',
+    'markets.pl': 'Poland',
+    'markets.de': 'Germany',
+    'markets.fr': 'France',
+    'markets.es': 'Spain',
+    'markets.it': 'Italy',
+    'markets.note': 'Based elsewhere in Europe? Contact us — we likely deliver to your country too.',
+
+    'inquiry.tag': 'Get a Quote',
+    'inquiry.title': 'Tell us what you need',
+    'inquiry.subtitle':
+      'Send us your inquiry and our team will get back to you with a quotation. No commitment required.',
+    'inquiry.name': 'Your name',
+    'inquiry.namePh': 'e.g. Jan Kowalski',
+    'inquiry.company': 'Company',
+    'inquiry.companyPh': 'Your company name',
+    'inquiry.email': 'Email',
+    'inquiry.emailPh': 'you@company.com',
+    'inquiry.country': 'Country',
+    'inquiry.countryPh': 'e.g. Poland',
+    'inquiry.product': 'Products of interest',
+    'inquiry.productPh': 'What products are you looking to import?',
+    'inquiry.message': 'Message',
+    'inquiry.messagePh': 'Quantities, specifications, target price, timeline…',
+    'inquiry.submit': 'Send Inquiry',
+    'inquiry.sending': 'Sending…',
+    'inquiry.success': 'Thank you! Your inquiry has been sent — we’ll be in touch shortly.',
+    'inquiry.error': 'Something went wrong. Please try again or email us directly.',
+    'inquiry.optional': 'optional',
+
+    'contact.tag': 'Contact',
+    'contact.title': 'Let’s talk business',
+    'contact.subtitle': 'Reach out directly — we reply in your language.',
+    'contact.addressLabel': 'Office',
+    'contact.address': 'pl. W. Andersa 3, 61-894 Poznań, Poland',
+    'contact.emailLabel': 'Email',
+    'contact.email': 'office@kralovec.pl',
+    'contact.phoneLabel': 'Phone',
+    'contact.phone': '+48 662 462 640',
+    'contact.hoursLabel': 'Business hours',
+    'contact.hours': 'Open 24/7',
+
+    'footer.tagline': 'Sourcing and importing quality products from China to Europe.',
+    'footer.company': 'Company',
+    'footer.explore': 'Explore',
+    'footer.reach': 'Get in touch',
+    'footer.rights': 'All rights reserved.',
+    'footer.disclaimer': 'This website currently uses placeholder content for demonstration.',
+  },
+
+  // ============================ УКРАЇНСЬКА (Ukrainian) ============================
+  uk: {
+    'nav.about': 'Про нас',
+    'nav.process': 'Як це працює',
+    'nav.products': 'Продукція',
+    'nav.whyus': 'Чому ми',
+    'nav.markets': 'Ринки',
+    'nav.contact': 'Контакти',
+    'nav.inquiry': 'Надіслати запит',
+
+    'hero.badge': 'Компанія з Польщі · Торгівля Китай ↔ Європа',
+    'hero.title': 'Ваш міст із',
+    'hero.titleAccent': 'Китаю до Європи',
+    'hero.subtitle':
+      'Kralovec AI знаходить товари в Гонконзі, Макао та материковому Китаї, імпортує їх до Європи та доставляє до ваших дверей. Ви робите замовлення — ми беремо на себе закупівлю, доставку, митницю та логістику.',
+    'hero.cta1': 'Надіслати запит',
+    'hero.cta2': 'Як це працює',
+    'hero.stat1': '12 ринків',
+    'hero.stat2': 'Митниця під ключ',
+    'hero.stat3': 'Європейська компанія',
+
+    'band.title': 'Один партнер — від фабрики до ваших дверей',
+    'band.subtitle':
+      'Ми беремо на себе пошук, якість, доставку та митницю — ви лише продаєте.',
+
+    'about.tag': 'Про Kralovec',
+    'about.title': 'Європейський імпортер, на якого можна покластися',
+    'about.desc':
+      'Kralovec AI — торгова компанія на основі штучного інтелекту з міста Познань, Польща. Ми знаходимо якісні товари в Гонконзі, Макао та материковому Китаї й імпортуємо їх на європейський ринок. Клієнти замовляють у нас, а ми беремо на себе все інше — вибір постачальника, закупівлю, міжнародну доставку, митне оформлення та фінальну доставку.',
+    'about.point1': 'Зареєстрована європейська компанія з місцевим виставленням рахунків',
+    'about.point2': 'Прямі відносини з перевіреними китайськими фабриками',
+    'about.point3': 'Один партнер від замовлення до доставки',
+
+    'process.tag': 'Як це працює',
+    'process.title': 'Від замовлення до ваших дверей',
+    'process.subtitle': 'Простий процес із чотирьох кроків — ви продаєте, ми забезпечуємо постачання.',
+    'process.s1.title': 'Ви надсилаєте запит',
+    'process.s1.desc':
+      'Розкажіть, які товари вам потрібні, кількість і бажані характеристики. Без реєстрації та зобов’язань.',
+    'process.s2.title': 'Ми шукаємо в Китаї',
+    'process.s2.desc':
+      'Знаходимо перевірених постачальників, домовляємося про найкращу ціну, перевіряємо якість і зразки перед замовленням.',
+    'process.s3.title': 'Імпорт та митниця',
+    'process.s3.desc':
+      'Організовуємо міжнародну доставку та беремо на себе всі імпортні формальності й митне оформлення в ЄС.',
+    'process.s4.title': 'Доставка в Європі',
+    'process.s4.desc':
+      'Товар прибуває на нашу європейську базу та доставляється вам — готовий до продажу, з усіма документами.',
+
+    'products.tag': 'Що ми постачаємо',
+    'products.title': 'Категорії товарів',
+    'products.subtitle':
+      'Широкий асортимент китайських товарів для європейських покупців. Немає вашої категорії — просто запитайте.',
+    'products.c1.title': 'Електроніка та гаджети',
+    'products.c1.desc': 'Побутова електроніка, аксесуари, малі прилади та розумні пристрої.',
+    'products.c2.title': 'Дім і побут',
+    'products.c2.desc': 'Меблі, кухонне приладдя, декор і товари для дому.',
+    'products.c3.title': 'Промислові товари',
+    'products.c3.desc': 'Інструменти, кріплення, комплектуючі та обладнання для бізнесу.',
+    'products.c4.title': 'Автозапчастини',
+    'products.c4.desc': 'Запчастини, аксесуари та компоненти вторинного ринку.',
+    'products.c5.title': 'Текстиль та одяг',
+    'products.c5.desc': 'Одяг, тканини, сумки та промо-текстиль.',
+    'products.c6.title': 'Кастом та OEM',
+    'products.c6.desc': 'Виготовлення на замовлення та продукція під власним брендом.',
+    'products.note': 'Шукаєте щось конкретне? Надішліть список товарів — ми прорахуємо.',
+
+    'whyus.tag': 'Чому Kralovec',
+    'whyus.title': 'Чому покупці обирають нас',
+    'whyus.subtitle': 'Переваги імпорту через надійного європейського партнера.',
+    'whyus.f1.title': 'Європейська компанія',
+    'whyus.f1.desc':
+      'Купуйте в зареєстрованій компанії ЄС із місцевими договорами та рахунками — без незрозумілих закордонних умов.',
+    'whyus.f2.title': 'Митниця та імпорт',
+    'whyus.f2.desc':
+      'Беремо на себе доставку, імпортні формальності та митне оформлення — товар доходить готовим до продажу.',
+    'whyus.f3.title': 'Контроль якості',
+    'whyus.f3.desc':
+      'Перевірка фабрики, погодження зразків та інспекція перед відвантаженням захищають вас від сюрпризів.',
+    'whyus.f4.title': 'Гнучкість і мови',
+    'whyus.f4.desc':
+      'Багатомовна команда, гнучкі обсяги замовлень і чітка комунікація вашою мовою.',
+
+    'markets.tag': 'Куди ми доставляємо',
+    'markets.title': 'Обслуговуємо покупців по всій Європі',
+    'markets.subtitle': 'Наші найбільші ринки сьогодні — і щороку ми охоплюємо більше країн Європи.',
+    'markets.ua': 'Україна',
+    'markets.pl': 'Польща',
+    'markets.de': 'Німеччина',
+    'markets.fr': 'Франція',
+    'markets.es': 'Іспанія',
+    'markets.it': 'Італія',
+    'markets.note': 'В іншій країні Європи? Напишіть нам — найімовірніше, ми доставляємо і до вас.',
+
+    'inquiry.tag': 'Отримати пропозицію',
+    'inquiry.title': 'Розкажіть, що вам потрібно',
+    'inquiry.subtitle':
+      'Надішліть запит, і наша команда підготує для вас комерційну пропозицію. Без зобов’язань.',
+    'inquiry.name': 'Ваше ім’я',
+    'inquiry.namePh': 'напр. Іван Коваль',
+    'inquiry.company': 'Компанія',
+    'inquiry.companyPh': 'Назва вашої компанії',
+    'inquiry.email': 'Ел. пошта',
+    'inquiry.emailPh': 'you@company.com',
+    'inquiry.country': 'Країна',
+    'inquiry.countryPh': 'напр. Україна',
+    'inquiry.product': 'Товари, що цікавлять',
+    'inquiry.productPh': 'Які товари ви хочете імпортувати?',
+    'inquiry.message': 'Повідомлення',
+    'inquiry.messagePh': 'Кількість, характеристики, цільова ціна, терміни…',
+    'inquiry.submit': 'Надіслати запит',
+    'inquiry.sending': 'Надсилання…',
+    'inquiry.success': 'Дякуємо! Ваш запит надіслано — ми скоро зв’яжемося з вами.',
+    'inquiry.error': 'Щось пішло не так. Спробуйте ще раз або напишіть нам напряму.',
+    'inquiry.optional': 'необов’язково',
+
+    'contact.tag': 'Контакти',
+    'contact.title': 'Поговорімо про справи',
+    'contact.subtitle': 'Зв’яжіться напряму — ми відповідаємо вашою мовою.',
+    'contact.addressLabel': 'Офіс',
+    'contact.address': 'pl. W. Andersa 3, 61-894 Poznań, Poland',
+    'contact.emailLabel': 'Ел. пошта',
+    'contact.email': 'office@kralovec.pl',
+    'contact.phoneLabel': 'Телефон',
+    'contact.phone': '+48 662 462 640',
+    'contact.hoursLabel': 'Години роботи',
+    'contact.hours': 'Open 24/7',
+
+    'footer.tagline': 'Пошук і імпорт якісних товарів із Китаю до Європи.',
+    'footer.company': 'Компанія',
+    'footer.explore': 'Розділи',
+    'footer.reach': 'Контакти',
+    'footer.rights': 'Усі права захищено.',
+    'footer.disclaimer': 'Наразі сайт використовує демонстраційний вміст.',
+  },
+
+  // ============================ POLSKI (Polish) ============================
+  pl: {
+    'nav.about': 'O nas',
+    'nav.process': 'Jak to działa',
+    'nav.products': 'Produkty',
+    'nav.whyus': 'Dlaczego my',
+    'nav.markets': 'Rynki',
+    'nav.contact': 'Kontakt',
+    'nav.inquiry': 'Wyślij zapytanie',
+
+    'hero.badge': 'Firma z Polski · Handel Chiny ↔ Europa',
+    'hero.title': 'Twój most z',
+    'hero.titleAccent': 'Chin do Europy',
+    'hero.subtitle':
+      'Kralovec AI wyszukuje produkty w Hongkongu, Makau i Chinach kontynentalnych, importuje je do Europy i dostarcza pod Twoje drzwi. Ty składasz zamówienie — my zajmujemy się zakupem, transportem, cłem i dostawą.',
+    'hero.cta1': 'Wyślij zapytanie',
+    'hero.cta2': 'Zobacz, jak to działa',
+    'hero.stat1': '12 rynków',
+    'hero.stat2': 'Odprawa celna w cenie',
+    'hero.stat3': 'Firma europejska',
+
+    'band.title': 'Jeden partner — od fabryki po Twoje drzwi',
+    'band.subtitle':
+      'Zajmujemy się wyszukiwaniem, jakością, transportem i cłem — Ty tylko sprzedajesz.',
+
+    'about.tag': 'O Kralovec',
+    'about.title': 'Europejski importer, na którym można polegać',
+    'about.desc':
+      'Kralovec AI to oparta na sztucznej inteligencji firma handlowa z siedzibą w Poznaniu. Wyszukujemy wysokiej jakości produkty w Hongkongu, Makau i Chinach kontynentalnych i importujemy je na rynek europejski. Klienci składają u nas zamówienia, a my zajmujemy się resztą — wyborem dostawcy, zakupem, transportem międzynarodowym, odprawą celną i dostawą końcową.',
+    'about.point1': 'Zarejestrowana firma europejska z lokalnym fakturowaniem',
+    'about.point2': 'Bezpośrednie relacje ze sprawdzonymi chińskimi fabrykami',
+    'about.point3': 'Jeden partner od zamówienia po dostawę',
+
+    'process.tag': 'Jak to działa',
+    'process.title': 'Od zamówienia pod Twoje drzwi',
+    'process.subtitle': 'Prosty, czteroetapowy proces — Ty sprzedajesz, my zapewniamy dostawy.',
+    'process.s1.title': 'Wysyłasz zapytanie',
+    'process.s1.desc':
+      'Powiedz nam, jakich produktów potrzebujesz, w jakich ilościach i specyfikacji. Bez konta i zobowiązań.',
+    'process.s2.title': 'Szukamy w Chinach',
+    'process.s2.desc':
+      'Znajdujemy sprawdzonych dostawców, negocjujemy najlepszą cenę, sprawdzamy jakość i zatwierdzamy próbki przed zamówieniem.',
+    'process.s3.title': 'Import i odprawa celna',
+    'process.s3.desc':
+      'Organizujemy transport międzynarodowy i zajmujemy się wszystkimi formalnościami importowymi oraz odprawą celną w UE.',
+    'process.s4.title': 'Dostawa w Europie',
+    'process.s4.desc':
+      'Towar trafia do naszej europejskiej bazy i jest dostarczany do Ciebie — gotowy do sprzedaży, z kompletem dokumentów.',
+
+    'products.tag': 'Co sprowadzamy',
+    'products.title': 'Kategorie produktów',
+    'products.subtitle':
+      'Szeroki wybór chińskich produktów dla europejskich kupujących. Nie ma Twojej kategorii? Zapytaj.',
+    'products.c1.title': 'Elektronika i gadżety',
+    'products.c1.desc': 'Elektronika użytkowa, akcesoria, małe AGD i urządzenia smart.',
+    'products.c2.title': 'Dom i wnętrze',
+    'products.c2.desc': 'Meble, akcesoria kuchenne, dekoracje i produkty codziennego użytku.',
+    'products.c3.title': 'Zaopatrzenie przemysłowe',
+    'products.c3.desc': 'Narzędzia, elementy złączne, podzespoły i sprzęt dla firm.',
+    'products.c4.title': 'Części samochodowe',
+    'products.c4.desc': 'Części zamienne, akcesoria i komponenty aftermarket.',
+    'products.c5.title': 'Tekstylia i odzież',
+    'products.c5.desc': 'Odzież, tkaniny, torby i tekstylia reklamowe.',
+    'products.c6.title': 'Custom i OEM',
+    'products.c6.desc': 'Produkcja na zamówienie i produkty pod marką własną.',
+    'products.note': 'Szukasz czegoś konkretnego? Wyślij listę produktów, a przygotujemy wycenę.',
+
+    'whyus.tag': 'Dlaczego Kralovec',
+    'whyus.title': 'Dlaczego kupujący wybierają nas',
+    'whyus.subtitle': 'Zalety importu przez zaufanego europejskiego partnera.',
+    'whyus.f1.title': 'Podmiot europejski',
+    'whyus.f1.desc':
+      'Kupujesz od zarejestrowanej firmy z UE, z lokalnymi umowami i fakturami — bez nieznanych warunków zagranicznych.',
+    'whyus.f2.title': 'Cło i import w cenie',
+    'whyus.f2.desc':
+      'Zajmujemy się transportem, formalnościami importowymi i odprawą celną — towar dociera gotowy do sprzedaży.',
+    'whyus.f3.title': 'Kontrola jakości',
+    'whyus.f3.desc':
+      'Weryfikacja fabryki, zatwierdzanie próbek i inspekcja przed wysyłką chronią Cię przed niespodziankami.',
+    'whyus.f4.title': 'Elastyczność i języki',
+    'whyus.f4.desc':
+      'Wielojęzyczny zespół, elastyczne ilości zamówień i jasna komunikacja w Twoim języku.',
+
+    'markets.tag': 'Gdzie dostarczamy',
+    'markets.title': 'Obsługujemy kupujących w całej Europie',
+    'markets.subtitle': 'Nasze największe rynki dziś — a co roku docieramy do kolejnych krajów Europy.',
+    'markets.ua': 'Ukraina',
+    'markets.pl': 'Polska',
+    'markets.de': 'Niemcy',
+    'markets.fr': 'Francja',
+    'markets.es': 'Hiszpania',
+    'markets.it': 'Włochy',
+    'markets.note': 'Jesteś w innym kraju Europy? Napisz — prawdopodobnie też dostarczamy do Ciebie.',
+
+    'inquiry.tag': 'Poproś o wycenę',
+    'inquiry.title': 'Powiedz nam, czego potrzebujesz',
+    'inquiry.subtitle':
+      'Wyślij zapytanie, a nasz zespół przygotuje ofertę. Bez zobowiązań.',
+    'inquiry.name': 'Imię i nazwisko',
+    'inquiry.namePh': 'np. Jan Kowalski',
+    'inquiry.company': 'Firma',
+    'inquiry.companyPh': 'Nazwa Twojej firmy',
+    'inquiry.email': 'E-mail',
+    'inquiry.emailPh': 'ty@firma.com',
+    'inquiry.country': 'Kraj',
+    'inquiry.countryPh': 'np. Polska',
+    'inquiry.product': 'Interesujące produkty',
+    'inquiry.productPh': 'Jakie produkty chcesz importować?',
+    'inquiry.message': 'Wiadomość',
+    'inquiry.messagePh': 'Ilości, specyfikacja, cena docelowa, termin…',
+    'inquiry.submit': 'Wyślij zapytanie',
+    'inquiry.sending': 'Wysyłanie…',
+    'inquiry.success': 'Dziękujemy! Twoje zapytanie zostało wysłane — wkrótce się odezwiemy.',
+    'inquiry.error': 'Coś poszło nie tak. Spróbuj ponownie lub napisz do nas bezpośrednio.',
+    'inquiry.optional': 'opcjonalne',
+
+    'contact.tag': 'Kontakt',
+    'contact.title': 'Porozmawiajmy o współpracy',
+    'contact.subtitle': 'Skontaktuj się bezpośrednio — odpowiadamy w Twoim języku.',
+    'contact.addressLabel': 'Biuro',
+    'contact.address': 'pl. W. Andersa 3, 61-894 Poznań, Poland',
+    'contact.emailLabel': 'E-mail',
+    'contact.email': 'office@kralovec.pl',
+    'contact.phoneLabel': 'Telefon',
+    'contact.phone': '+48 662 462 640',
+    'contact.hoursLabel': 'Godziny pracy',
+    'contact.hours': 'Open 24/7',
+
+    'footer.tagline': 'Wyszukiwanie i import wysokiej jakości produktów z Chin do Europy.',
+    'footer.company': 'Firma',
+    'footer.explore': 'Odkryj',
+    'footer.reach': 'Kontakt',
+    'footer.rights': 'Wszelkie prawa zastrzeżone.',
+    'footer.disclaimer': 'Strona korzysta obecnie z treści demonstracyjnych.',
+  },
+
+  // ============================ DEUTSCH (German) ============================
+  de: {
+    'nav.about': 'Über uns',
+    'nav.process': 'Ablauf',
+    'nav.products': 'Produkte',
+    'nav.whyus': 'Warum wir',
+    'nav.markets': 'Märkte',
+    'nav.contact': 'Kontakt',
+    'nav.inquiry': 'Anfrage senden',
+
+    'hero.badge': 'Firma aus Polen · Handel China ↔ Europa',
+    'hero.title': 'Ihre Brücke von',
+    'hero.titleAccent': 'China nach Europa',
+    'hero.subtitle':
+      'Kralovec AI beschafft Produkte in Hongkong, Macao und Festlandchina, importiert sie nach Europa und liefert bis zu Ihrer Tür. Sie bestellen — wir übernehmen Einkauf, Transport, Zoll und Lieferung.',
+    'hero.cta1': 'Anfrage senden',
+    'hero.cta2': 'So funktioniert es',
+    'hero.stat1': '12 Märkte',
+    'hero.stat2': 'Zoll inklusive',
+    'hero.stat3': 'Europäisches Unternehmen',
+
+    'band.title': 'Ein Partner — von der Fabrik bis zu Ihrer Tür',
+    'band.subtitle':
+      'Wir übernehmen Beschaffung, Qualität, Transport und Zoll — Sie verkaufen nur.',
+
+    'about.tag': 'Über Kralovec',
+    'about.title': 'Ein europäischer Importeur, auf den Sie sich verlassen können',
+    'about.desc':
+      'Kralovec AI ist ein KI-gestütztes Handelsunternehmen mit Sitz in Poznań (Posen), Polen. Wir beschaffen hochwertige Produkte in Hongkong, Macao und Festlandchina und importieren sie in den europäischen Markt. Unsere Kunden bestellen bei uns, und wir kümmern uns um alles dazwischen — Lieferantenauswahl, Einkauf, internationaler Transport, Zollabwicklung und Endlieferung.',
+    'about.point1': 'Registriertes europäisches Unternehmen mit lokaler Rechnungsstellung',
+    'about.point2': 'Direkte Beziehungen zu geprüften chinesischen Fabriken',
+    'about.point3': 'Ein Partner von der Bestellung bis zur Lieferung',
+
+    'process.tag': 'Ablauf',
+    'process.title': 'Von Ihrer Bestellung bis zu Ihrer Tür',
+    'process.subtitle': 'Ein einfacher Vier-Schritte-Ablauf — Sie verkaufen, wir liefern.',
+    'process.s1.title': 'Sie senden eine Anfrage',
+    'process.s1.desc':
+      'Sagen Sie uns, welche Produkte Sie benötigen, in welchen Mengen und Spezifikationen. Ohne Konto oder Verpflichtung.',
+    'process.s2.title': 'Wir beschaffen in China',
+    'process.s2.desc':
+      'Wir finden geprüfte Lieferanten, verhandeln den besten Preis, prüfen die Qualität und bestätigen Muster vor der Bestellung.',
+    'process.s3.title': 'Import & Zollabwicklung',
+    'process.s3.desc':
+      'Wir organisieren den internationalen Transport und übernehmen alle Importformalitäten und die Zollabwicklung in die EU.',
+    'process.s4.title': 'Lieferung in Europa',
+    'process.s4.desc':
+      'Die Ware erreicht unsere europäische Basis und wird an Sie geliefert — verkaufsfertig, mit allen Papieren.',
+
+    'products.tag': 'Was wir beschaffen',
+    'products.title': 'Produktkategorien',
+    'products.subtitle':
+      'Ein breites Sortiment chinesischer Produkte für europäische Käufer. Ihre Kategorie fehlt? Fragen Sie einfach.',
+    'products.c1.title': 'Elektronik & Gadgets',
+    'products.c1.desc': 'Unterhaltungselektronik, Zubehör, Kleingeräte und Smart Devices.',
+    'products.c2.title': 'Haus & Wohnen',
+    'products.c2.desc': 'Möbel, Küchenartikel, Deko und Haushaltsprodukte.',
+    'products.c3.title': 'Industriebedarf',
+    'products.c3.desc': 'Werkzeuge, Beschläge, Komponenten und Ausrüstung für Unternehmen.',
+    'products.c4.title': 'Autoteile & Zubehör',
+    'products.c4.desc': 'Ersatzteile, Zubehör und Aftermarket-Komponenten.',
+    'products.c5.title': 'Textilien & Bekleidung',
+    'products.c5.desc': 'Kleidung, Stoffe, Taschen und Werbetextilien.',
+    'products.c6.title': 'Custom & OEM',
+    'products.c6.desc': 'Auftragsfertigung und Eigenmarkenprodukte nach Ihren Vorgaben.',
+    'products.note': 'Suchen Sie etwas Bestimmtes? Senden Sie uns Ihre Produktliste, wir erstellen ein Angebot.',
+
+    'whyus.tag': 'Warum Kralovec',
+    'whyus.title': 'Warum Käufer uns wählen',
+    'whyus.subtitle': 'Die Vorteile des Imports über einen vertrauenswürdigen europäischen Partner.',
+    'whyus.f1.title': 'Europäisches Unternehmen',
+    'whyus.f1.desc':
+      'Kaufen Sie bei einem registrierten EU-Unternehmen mit lokalen Verträgen und Rechnungen — ohne unbekannte Auslandsbedingungen.',
+    'whyus.f2.title': 'Zoll & Import inklusive',
+    'whyus.f2.desc':
+      'Wir kümmern uns um Transport, Importformalitäten und Zollabwicklung — die Ware erreicht Sie verkaufsfertig.',
+    'whyus.f3.title': 'Qualitätskontrolle',
+    'whyus.f3.desc':
+      'Fabrikprüfung, Musterfreigabe und Inspektion vor dem Versand schützen Sie vor Überraschungen.',
+    'whyus.f4.title': 'Flexibel & mehrsprachig',
+    'whyus.f4.desc':
+      'Ein mehrsprachiges Team, flexible Bestellmengen und klare Kommunikation in Ihrer Sprache.',
+
+    'markets.tag': 'Wohin wir liefern',
+    'markets.title': 'Wir beliefern Käufer in ganz Europa',
+    'markets.subtitle': 'Unsere größten Märkte heute — und jedes Jahr kommen weitere Länder hinzu.',
+    'markets.ua': 'Ukraine',
+    'markets.pl': 'Polen',
+    'markets.de': 'Deutschland',
+    'markets.fr': 'Frankreich',
+    'markets.es': 'Spanien',
+    'markets.it': 'Italien',
+    'markets.note': 'In einem anderen Land Europas? Kontaktieren Sie uns — wir liefern wahrscheinlich auch dorthin.',
+
+    'inquiry.tag': 'Angebot anfordern',
+    'inquiry.title': 'Sagen Sie uns, was Sie brauchen',
+    'inquiry.subtitle':
+      'Senden Sie uns Ihre Anfrage und unser Team meldet sich mit einem Angebot. Unverbindlich.',
+    'inquiry.name': 'Ihr Name',
+    'inquiry.namePh': 'z. B. Jan Kowalski',
+    'inquiry.company': 'Unternehmen',
+    'inquiry.companyPh': 'Name Ihres Unternehmens',
+    'inquiry.email': 'E-Mail',
+    'inquiry.emailPh': 'sie@firma.com',
+    'inquiry.country': 'Land',
+    'inquiry.countryPh': 'z. B. Deutschland',
+    'inquiry.product': 'Gewünschte Produkte',
+    'inquiry.productPh': 'Welche Produkte möchten Sie importieren?',
+    'inquiry.message': 'Nachricht',
+    'inquiry.messagePh': 'Mengen, Spezifikationen, Zielpreis, Zeitrahmen…',
+    'inquiry.submit': 'Anfrage senden',
+    'inquiry.sending': 'Wird gesendet…',
+    'inquiry.success': 'Vielen Dank! Ihre Anfrage wurde gesendet — wir melden uns in Kürze.',
+    'inquiry.error': 'Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut oder schreiben Sie uns direkt.',
+    'inquiry.optional': 'optional',
+
+    'contact.tag': 'Kontakt',
+    'contact.title': 'Sprechen wir über Ihr Geschäft',
+    'contact.subtitle': 'Kontaktieren Sie uns direkt — wir antworten in Ihrer Sprache.',
+    'contact.addressLabel': 'Büro',
+    'contact.address': 'pl. W. Andersa 3, 61-894 Poznań, Poland',
+    'contact.emailLabel': 'E-Mail',
+    'contact.email': 'office@kralovec.pl',
+    'contact.phoneLabel': 'Telefon',
+    'contact.phone': '+48 662 462 640',
+    'contact.hoursLabel': 'Geschäftszeiten',
+    'contact.hours': 'Open 24/7',
+
+    'footer.tagline': 'Beschaffung und Import hochwertiger Produkte von China nach Europa.',
+    'footer.company': 'Unternehmen',
+    'footer.explore': 'Entdecken',
+    'footer.reach': 'Kontakt',
+    'footer.rights': 'Alle Rechte vorbehalten.',
+    'footer.disclaimer': 'Diese Website verwendet derzeit Platzhalterinhalte zur Demonstration.',
+  },
+
+  // ============================ FRANÇAIS (French) ============================
+  fr: {
+    'nav.about': 'À propos',
+    'nav.process': 'Comment ça marche',
+    'nav.products': 'Produits',
+    'nav.whyus': 'Pourquoi nous',
+    'nav.markets': 'Marchés',
+    'nav.contact': 'Contact',
+    'nav.inquiry': 'Envoyer une demande',
+
+    'hero.badge': 'Société basée en Pologne · Commerce Chine ↔ Europe',
+    'hero.title': 'Votre pont de la',
+    'hero.titleAccent': 'Chine vers l’Europe',
+    'hero.subtitle':
+      'Kralovec AI sélectionne des produits à Hong Kong, Macao et en Chine continentale, les importe en Europe et les livre jusqu’à votre porte. Vous passez commande — nous gérons l’achat, le transport, la douane et la livraison.',
+    'hero.cta1': 'Envoyer une demande',
+    'hero.cta2': 'Voir le fonctionnement',
+    'hero.stat1': '12 marchés',
+    'hero.stat2': 'Douane incluse',
+    'hero.stat3': 'Société européenne',
+
+    'band.title': 'Un seul partenaire, de l’usine à votre porte',
+    'band.subtitle':
+      'Nous gérons le sourcing, la qualité, le transport et la douane — vous vendez, tout simplement.',
+
+    'about.tag': 'À propos de Kralovec',
+    'about.title': 'Un importateur européen sur lequel compter',
+    'about.desc':
+      'Kralovec AI est une société de négoce dopée à l’IA, basée à Poznań, en Pologne. Nous sourçons des produits de qualité à Hong Kong, Macao et en Chine continentale et les importons sur le marché européen. Nos clients commandent chez nous, et nous nous occupons de tout le reste — sélection des fournisseurs, achat, transport international, dédouanement et livraison finale.',
+    'about.point1': 'Société européenne enregistrée avec facturation locale',
+    'about.point2': 'Relations directes avec des usines chinoises vérifiées',
+    'about.point3': 'Un seul partenaire, de la commande à la livraison',
+
+    'process.tag': 'Comment ça marche',
+    'process.title': 'De votre commande à votre porte',
+    'process.subtitle': 'Un processus simple en quatre étapes — vous vendez, nous approvisionnons.',
+    'process.s1.title': 'Vous envoyez une demande',
+    'process.s1.desc':
+      'Dites-nous quels produits vous cherchez, en quelles quantités et spécifications. Sans compte ni engagement.',
+    'process.s2.title': 'Nous sourçons en Chine',
+    'process.s2.desc':
+      'Nous trouvons des fournisseurs vérifiés, négocions le meilleur prix, contrôlons la qualité et validons les échantillons.',
+    'process.s3.title': 'Import et dédouanement',
+    'process.s3.desc':
+      'Nous organisons le transport international et gérons toutes les formalités d’importation et le dédouanement dans l’UE.',
+    'process.s4.title': 'Livraison en Europe',
+    'process.s4.desc':
+      'La marchandise arrive à notre base européenne et vous est livrée — prête à vendre, avec tous les documents.',
+
+    'products.tag': 'Ce que nous sourçons',
+    'products.title': 'Catégories de produits',
+    'products.subtitle':
+      'Une large gamme de produits chinois pour les acheteurs européens. Votre catégorie n’y est pas ? Demandez.',
+    'products.c1.title': 'Électronique & gadgets',
+    'products.c1.desc': 'Électronique grand public, accessoires, petits appareils et objets connectés.',
+    'products.c2.title': 'Maison & décoration',
+    'products.c2.desc': 'Meubles, ustensiles de cuisine, décoration et produits du quotidien.',
+    'products.c3.title': 'Fournitures industrielles',
+    'products.c3.desc': 'Outils, quincaillerie, composants et équipements professionnels.',
+    'products.c4.title': 'Pièces auto & accessoires',
+    'products.c4.desc': 'Pièces de rechange, accessoires et composants aftermarket.',
+    'products.c5.title': 'Textiles & habillement',
+    'products.c5.desc': 'Vêtements, tissus, sacs et textiles promotionnels.',
+    'products.c6.title': 'Sur mesure & OEM',
+    'products.c6.desc': 'Fabrication sur mesure et produits en marque propre selon vos spécifications.',
+    'products.note': 'Vous cherchez un produit précis ? Envoyez votre liste, nous établirons un devis.',
+
+    'whyus.tag': 'Pourquoi Kralovec',
+    'whyus.title': 'Pourquoi les acheteurs nous choisissent',
+    'whyus.subtitle': 'Les avantages d’importer via un partenaire européen de confiance.',
+    'whyus.f1.title': 'Entité européenne',
+    'whyus.f1.desc':
+      'Achetez auprès d’une société de l’UE enregistrée, avec contrats et factures locaux — sans conditions étrangères inconnues.',
+    'whyus.f2.title': 'Douane & import inclus',
+    'whyus.f2.desc':
+      'Nous gérons le transport, les formalités d’importation et le dédouanement — la marchandise arrive prête à vendre.',
+    'whyus.f3.title': 'Contrôle qualité',
+    'whyus.f3.desc':
+      'Vérification d’usine, validation des échantillons et inspection avant expédition vous évitent les mauvaises surprises.',
+    'whyus.f4.title': 'Souple & multilingue',
+    'whyus.f4.desc':
+      'Une équipe multilingue, des quantités flexibles et une communication claire dans votre langue.',
+
+    'markets.tag': 'Où nous livrons',
+    'markets.title': 'Au service des acheteurs partout en Europe',
+    'markets.subtitle': 'Nos plus grands marchés aujourd’hui — et nous couvrons chaque année plus de pays.',
+    'markets.ua': 'Ukraine',
+    'markets.pl': 'Pologne',
+    'markets.de': 'Allemagne',
+    'markets.fr': 'France',
+    'markets.es': 'Espagne',
+    'markets.it': 'Italie',
+    'markets.note': 'Ailleurs en Europe ? Contactez-nous — nous livrons probablement aussi chez vous.',
+
+    'inquiry.tag': 'Demander un devis',
+    'inquiry.title': 'Dites-nous ce qu’il vous faut',
+    'inquiry.subtitle':
+      'Envoyez votre demande et notre équipe vous répondra avec un devis. Sans engagement.',
+    'inquiry.name': 'Votre nom',
+    'inquiry.namePh': 'ex. Jean Dupont',
+    'inquiry.company': 'Société',
+    'inquiry.companyPh': 'Nom de votre société',
+    'inquiry.email': 'E-mail',
+    'inquiry.emailPh': 'vous@societe.com',
+    'inquiry.country': 'Pays',
+    'inquiry.countryPh': 'ex. France',
+    'inquiry.product': 'Produits recherchés',
+    'inquiry.productPh': 'Quels produits souhaitez-vous importer ?',
+    'inquiry.message': 'Message',
+    'inquiry.messagePh': 'Quantités, spécifications, prix cible, délais…',
+    'inquiry.submit': 'Envoyer la demande',
+    'inquiry.sending': 'Envoi…',
+    'inquiry.success': 'Merci ! Votre demande a été envoyée — nous vous recontactons rapidement.',
+    'inquiry.error': 'Une erreur s’est produite. Réessayez ou écrivez-nous directement.',
+    'inquiry.optional': 'facultatif',
+
+    'contact.tag': 'Contact',
+    'contact.title': 'Parlons affaires',
+    'contact.subtitle': 'Contactez-nous directement — nous répondons dans votre langue.',
+    'contact.addressLabel': 'Bureau',
+    'contact.address': 'pl. W. Andersa 3, 61-894 Poznań, Poland',
+    'contact.emailLabel': 'E-mail',
+    'contact.email': 'office@kralovec.pl',
+    'contact.phoneLabel': 'Téléphone',
+    'contact.phone': '+48 662 462 640',
+    'contact.hoursLabel': 'Horaires',
+    'contact.hours': 'Open 24/7',
+
+    'footer.tagline': 'Sourcing et import de produits de qualité, de la Chine vers l’Europe.',
+    'footer.company': 'Société',
+    'footer.explore': 'Explorer',
+    'footer.reach': 'Nous contacter',
+    'footer.rights': 'Tous droits réservés.',
+    'footer.disclaimer': 'Ce site utilise actuellement un contenu de démonstration.',
+  },
+
+  // ============================ ESPAÑOL (Spanish) ============================
+  es: {
+    'nav.about': 'Nosotros',
+    'nav.process': 'Cómo funciona',
+    'nav.products': 'Productos',
+    'nav.whyus': 'Por qué nosotros',
+    'nav.markets': 'Mercados',
+    'nav.contact': 'Contacto',
+    'nav.inquiry': 'Enviar consulta',
+
+    'hero.badge': 'Empresa con sede en Polonia · Comercio China ↔ Europa',
+    'hero.title': 'Tu puente de',
+    'hero.titleAccent': 'China a Europa',
+    'hero.subtitle':
+      'Kralovec AI busca productos en Hong Kong, Macao y China continental, los importa a Europa y los entrega en tu puerta. Tú haces el pedido — nosotros gestionamos la compra, el transporte, la aduana y la entrega.',
+    'hero.cta1': 'Enviar consulta',
+    'hero.cta2': 'Ver cómo funciona',
+    'hero.stat1': '12 mercados',
+    'hero.stat2': 'Aduana incluida',
+    'hero.stat3': 'Empresa europea',
+
+    'band.title': 'Un socio, de la fábrica a tu puerta',
+    'band.subtitle':
+      'Nos ocupamos del sourcing, la calidad, el transporte y la aduana; tú solo vendes.',
+
+    'about.tag': 'Sobre Kralovec',
+    'about.title': 'Un importador europeo en el que confiar',
+    'about.desc':
+      'Kralovec AI es una empresa comercial impulsada por IA con sede en Poznań, Polonia. Buscamos productos de calidad en Hong Kong, Macao y China continental y los importamos al mercado europeo. Nuestros clientes nos hacen el pedido y nosotros nos encargamos de todo lo demás: selección de proveedores, compra, transporte internacional, despacho de aduana y entrega final.',
+    'about.point1': 'Empresa europea registrada con facturación local',
+    'about.point2': 'Relaciones directas con fábricas chinas verificadas',
+    'about.point3': 'Un solo socio, del pedido a la entrega',
+
+    'process.tag': 'Cómo funciona',
+    'process.title': 'De tu pedido a tu puerta',
+    'process.subtitle': 'Un proceso sencillo de cuatro pasos: tú vendes, nosotros suministramos.',
+    'process.s1.title': 'Envías una consulta',
+    'process.s1.desc':
+      'Dinos qué productos necesitas, cantidades y especificaciones. Sin cuenta ni compromiso.',
+    'process.s2.title': 'Buscamos en China',
+    'process.s2.desc':
+      'Encontramos proveedores verificados, negociamos el mejor precio, comprobamos la calidad y aprobamos muestras antes de pedir.',
+    'process.s3.title': 'Importación y aduana',
+    'process.s3.desc':
+      'Organizamos el transporte internacional y gestionamos todos los trámites de importación y el despacho de aduana en la UE.',
+    'process.s4.title': 'Entrega en Europa',
+    'process.s4.desc':
+      'La mercancía llega a nuestra base europea y se entrega en tu puerta, lista para vender y con toda la documentación.',
+
+    'products.tag': 'Qué importamos',
+    'products.title': 'Categorías de productos',
+    'products.subtitle':
+      'Una amplia gama de productos chinos para compradores europeos. ¿No está tu categoría? Pregúntanos.',
+    'products.c1.title': 'Electrónica y gadgets',
+    'products.c1.desc': 'Electrónica de consumo, accesorios, pequeños electrodomésticos y dispositivos smart.',
+    'products.c2.title': 'Hogar y decoración',
+    'products.c2.desc': 'Muebles, menaje de cocina, decoración y productos de uso diario.',
+    'products.c3.title': 'Suministros industriales',
+    'products.c3.desc': 'Herramientas, ferretería, componentes y equipos para empresas.',
+    'products.c4.title': 'Recambios de automoción',
+    'products.c4.desc': 'Piezas de repuesto, accesorios y componentes de posventa.',
+    'products.c5.title': 'Textil y confección',
+    'products.c5.desc': 'Ropa, tejidos, bolsos y textil promocional.',
+    'products.c6.title': 'Personalizado y OEM',
+    'products.c6.desc': 'Fabricación a medida y productos de marca propia según tus especificaciones.',
+    'products.note': '¿Buscas algo concreto? Envíanos tu lista de productos y te la presupuestamos.',
+
+    'whyus.tag': 'Por qué Kralovec',
+    'whyus.title': 'Por qué los compradores nos eligen',
+    'whyus.subtitle': 'Las ventajas de importar a través de un socio europeo de confianza.',
+    'whyus.f1.title': 'Entidad europea',
+    'whyus.f1.desc':
+      'Compra a una empresa de la UE registrada, con contratos y facturas locales, sin condiciones extranjeras desconocidas.',
+    'whyus.f2.title': 'Aduana e importación incluidas',
+    'whyus.f2.desc':
+      'Nos ocupamos del transporte, los trámites de importación y el despacho de aduana: la mercancía llega lista para vender.',
+    'whyus.f3.title': 'Control de calidad',
+    'whyus.f3.desc':
+      'Verificación de fábrica, aprobación de muestras e inspección antes del envío te protegen de sorpresas.',
+    'whyus.f4.title': 'Flexible y multilingüe',
+    'whyus.f4.desc':
+      'Un equipo multilingüe, cantidades de pedido flexibles y comunicación clara en tu idioma.',
+
+    'markets.tag': 'Dónde entregamos',
+    'markets.title': 'Al servicio de compradores en toda Europa',
+    'markets.subtitle': 'Nuestros mayores mercados hoy, y cada año llegamos a más países de Europa.',
+    'markets.ua': 'Ucrania',
+    'markets.pl': 'Polonia',
+    'markets.de': 'Alemania',
+    'markets.fr': 'Francia',
+    'markets.es': 'España',
+    'markets.it': 'Italia',
+    'markets.note': '¿Estás en otro país de Europa? Escríbenos, probablemente también entreguemos allí.',
+
+    'inquiry.tag': 'Solicitar presupuesto',
+    'inquiry.title': 'Dinos qué necesitas',
+    'inquiry.subtitle':
+      'Envíanos tu consulta y nuestro equipo te responderá con un presupuesto. Sin compromiso.',
+    'inquiry.name': 'Tu nombre',
+    'inquiry.namePh': 'p. ej. Juan Pérez',
+    'inquiry.company': 'Empresa',
+    'inquiry.companyPh': 'Nombre de tu empresa',
+    'inquiry.email': 'Correo electrónico',
+    'inquiry.emailPh': 'tu@empresa.com',
+    'inquiry.country': 'País',
+    'inquiry.countryPh': 'p. ej. España',
+    'inquiry.product': 'Productos de interés',
+    'inquiry.productPh': '¿Qué productos quieres importar?',
+    'inquiry.message': 'Mensaje',
+    'inquiry.messagePh': 'Cantidades, especificaciones, precio objetivo, plazos…',
+    'inquiry.submit': 'Enviar consulta',
+    'inquiry.sending': 'Enviando…',
+    'inquiry.success': '¡Gracias! Tu consulta se ha enviado; nos pondremos en contacto pronto.',
+    'inquiry.error': 'Algo salió mal. Inténtalo de nuevo o escríbenos directamente.',
+    'inquiry.optional': 'opcional',
+
+    'contact.tag': 'Contacto',
+    'contact.title': 'Hablemos de negocios',
+    'contact.subtitle': 'Contáctanos directamente: respondemos en tu idioma.',
+    'contact.addressLabel': 'Oficina',
+    'contact.address': 'pl. W. Andersa 3, 61-894 Poznań, Poland',
+    'contact.emailLabel': 'Correo',
+    'contact.email': 'office@kralovec.pl',
+    'contact.phoneLabel': 'Teléfono',
+    'contact.phone': '+48 662 462 640',
+    'contact.hoursLabel': 'Horario',
+    'contact.hours': 'Open 24/7',
+
+    'footer.tagline': 'Búsqueda e importación de productos de calidad de China a Europa.',
+    'footer.company': 'Empresa',
+    'footer.explore': 'Explorar',
+    'footer.reach': 'Contacto',
+    'footer.rights': 'Todos los derechos reservados.',
+    'footer.disclaimer': 'Este sitio utiliza actualmente contenido de demostración.',
+  },
+
+  // ============================ ITALIANO (Italian) ============================
+  it: {
+    'nav.about': 'Chi siamo',
+    'nav.process': 'Come funziona',
+    'nav.products': 'Prodotti',
+    'nav.whyus': 'Perché noi',
+    'nav.markets': 'Mercati',
+    'nav.contact': 'Contatti',
+    'nav.inquiry': 'Invia richiesta',
+
+    'hero.badge': 'Azienda con sede in Polonia · Commercio Cina ↔ Europa',
+    'hero.title': 'Il tuo ponte dalla',
+    'hero.titleAccent': 'Cina all’Europa',
+    'hero.subtitle':
+      'Kralovec AI seleziona prodotti a Hong Kong, Macao e nella Cina continentale, li importa in Europa e li consegna alla tua porta. Tu ordini — noi gestiamo acquisto, trasporto, dogana e consegna.',
+    'hero.cta1': 'Invia richiesta',
+    'hero.cta2': 'Scopri come funziona',
+    'hero.stat1': '12 mercati',
+    'hero.stat2': 'Dogana inclusa',
+    'hero.stat3': 'Azienda europea',
+
+    'band.title': 'Un unico partner, dalla fabbrica alla tua porta',
+    'band.subtitle':
+      'Gestiamo ricerca, qualità, trasporto e dogana — tu pensi solo a vendere.',
+
+    'about.tag': 'Chi è Kralovec',
+    'about.title': 'Un importatore europeo su cui contare',
+    'about.desc':
+      'Kralovec AI è una società commerciale basata sull’IA con sede a Poznań, in Polonia. Cerchiamo prodotti di qualità a Hong Kong, Macao e nella Cina continentale e li importiamo nel mercato europeo. I clienti ordinano da noi e noi ci occupiamo di tutto il resto: selezione dei fornitori, acquisto, trasporto internazionale, sdoganamento e consegna finale.',
+    'about.point1': 'Azienda europea registrata con fatturazione locale',
+    'about.point2': 'Rapporti diretti con fabbriche cinesi verificate',
+    'about.point3': 'Un unico partner, dall’ordine alla consegna',
+
+    'process.tag': 'Come funziona',
+    'process.title': 'Dal tuo ordine alla tua porta',
+    'process.subtitle': 'Un semplice processo in quattro fasi: tu vendi, noi riforniamo.',
+    'process.s1.title': 'Invii una richiesta',
+    'process.s1.desc':
+      'Dicci quali prodotti ti servono, in quali quantità e specifiche. Senza account né impegno.',
+    'process.s2.title': 'Cerchiamo in Cina',
+    'process.s2.desc':
+      'Troviamo fornitori verificati, negoziamo il prezzo migliore, controlliamo la qualità e approviamo i campioni prima dell’ordine.',
+    'process.s3.title': 'Importazione e dogana',
+    'process.s3.desc':
+      'Organizziamo il trasporto internazionale e gestiamo tutte le formalità di importazione e lo sdoganamento nell’UE.',
+    'process.s4.title': 'Consegna in Europa',
+    'process.s4.desc':
+      'La merce arriva alla nostra base europea e ti viene consegnata: pronta per la vendita e con tutti i documenti.',
+
+    'products.tag': 'Cosa importiamo',
+    'products.title': 'Categorie di prodotti',
+    'products.subtitle':
+      'Un’ampia gamma di prodotti cinesi per acquirenti europei. Non trovi la tua categoria? Chiedi pure.',
+    'products.c1.title': 'Elettronica e gadget',
+    'products.c1.desc': 'Elettronica di consumo, accessori, piccoli elettrodomestici e dispositivi smart.',
+    'products.c2.title': 'Casa e arredo',
+    'products.c2.desc': 'Mobili, articoli da cucina, decorazioni e prodotti per la casa.',
+    'products.c3.title': 'Forniture industriali',
+    'products.c3.desc': 'Utensili, ferramenta, componenti e attrezzature per le aziende.',
+    'products.c4.title': 'Ricambi e accessori auto',
+    'products.c4.desc': 'Ricambi, accessori e componenti aftermarket.',
+    'products.c5.title': 'Tessile e abbigliamento',
+    'products.c5.desc': 'Abbigliamento, tessuti, borse e tessile promozionale.',
+    'products.c6.title': 'Su misura e OEM',
+    'products.c6.desc': 'Produzione su misura e prodotti a marchio proprio secondo le tue specifiche.',
+    'products.note': 'Cerchi qualcosa di specifico? Inviaci la tua lista prodotti e ti faremo un preventivo.',
+
+    'whyus.tag': 'Perché Kralovec',
+    'whyus.title': 'Perché gli acquirenti scelgono noi',
+    'whyus.subtitle': 'I vantaggi di importare tramite un partner europeo affidabile.',
+    'whyus.f1.title': 'Soggetto europeo',
+    'whyus.f1.desc':
+      'Acquisti da un’azienda UE registrata, con contratti e fatture locali, senza condizioni estere sconosciute.',
+    'whyus.f2.title': 'Dogana e import inclusi',
+    'whyus.f2.desc':
+      'Gestiamo trasporto, formalità di importazione e sdoganamento: la merce arriva pronta per la vendita.',
+    'whyus.f3.title': 'Controllo qualità',
+    'whyus.f3.desc':
+      'Verifica della fabbrica, approvazione dei campioni e ispezione prima della spedizione ti proteggono dalle sorprese.',
+    'whyus.f4.title': 'Flessibile e multilingue',
+    'whyus.f4.desc':
+      'Un team multilingue, quantità d’ordine flessibili e comunicazione chiara nella tua lingua.',
+
+    'markets.tag': 'Dove consegniamo',
+    'markets.title': 'Al servizio degli acquirenti in tutta Europa',
+    'markets.subtitle': 'I nostri mercati più grandi oggi — e ogni anno raggiungiamo più paesi europei.',
+    'markets.ua': 'Ucraina',
+    'markets.pl': 'Polonia',
+    'markets.de': 'Germania',
+    'markets.fr': 'Francia',
+    'markets.es': 'Spagna',
+    'markets.it': 'Italia',
+    'markets.note': 'Sei in un altro paese europeo? Scrivici — probabilmente consegniamo anche da te.',
+
+    'inquiry.tag': 'Richiedi un preventivo',
+    'inquiry.title': 'Dicci di cosa hai bisogno',
+    'inquiry.subtitle':
+      'Inviaci la tua richiesta e il nostro team ti risponderà con un preventivo. Senza impegno.',
+    'inquiry.name': 'Il tuo nome',
+    'inquiry.namePh': 'es. Mario Rossi',
+    'inquiry.company': 'Azienda',
+    'inquiry.companyPh': 'Nome della tua azienda',
+    'inquiry.email': 'E-mail',
+    'inquiry.emailPh': 'tu@azienda.com',
+    'inquiry.country': 'Paese',
+    'inquiry.countryPh': 'es. Italia',
+    'inquiry.product': 'Prodotti di interesse',
+    'inquiry.productPh': 'Quali prodotti vuoi importare?',
+    'inquiry.message': 'Messaggio',
+    'inquiry.messagePh': 'Quantità, specifiche, prezzo obiettivo, tempistiche…',
+    'inquiry.submit': 'Invia richiesta',
+    'inquiry.sending': 'Invio…',
+    'inquiry.success': 'Grazie! La tua richiesta è stata inviata — ti contatteremo a breve.',
+    'inquiry.error': 'Qualcosa è andato storto. Riprova o scrivici direttamente.',
+    'inquiry.optional': 'facoltativo',
+
+    'contact.tag': 'Contatti',
+    'contact.title': 'Parliamo di affari',
+    'contact.subtitle': 'Contattaci direttamente: rispondiamo nella tua lingua.',
+    'contact.addressLabel': 'Ufficio',
+    'contact.address': 'pl. W. Andersa 3, 61-894 Poznań, Poland',
+    'contact.emailLabel': 'E-mail',
+    'contact.email': 'office@kralovec.pl',
+    'contact.phoneLabel': 'Telefono',
+    'contact.phone': '+48 662 462 640',
+    'contact.hoursLabel': 'Orari',
+    'contact.hours': 'Open 24/7',
+
+    'footer.tagline': 'Ricerca e importazione di prodotti di qualità dalla Cina all’Europa.',
+    'footer.company': 'Azienda',
+    'footer.explore': 'Esplora',
+    'footer.reach': 'Contattaci',
+    'footer.rights': 'Tutti i diritti riservati.',
+    'footer.disclaimer': 'Questo sito utilizza attualmente contenuti dimostrativi.',
+  },
+}

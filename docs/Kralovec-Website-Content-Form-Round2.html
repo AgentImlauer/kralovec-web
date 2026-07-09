@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kralovec AI — Website Content Form (Round 2)</title>
+<style>
+  :root{
+    --navy-deep:#081B33; --navy:#0F2C4F; --copper:#C8873E; --copper-light:#E0A85C; --copper-dark:#A66E2C;
+    --bg:#F6F8FB; --card:#ffffff; --line:#e6ebf1; --text:#334155; --muted:#64748b;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:'Segoe UI',Helvetica,Arial,sans-serif;line-height:1.6;}
+  .wrap{max-width:820px;margin:0 auto;padding:0 20px 80px;}
+  header{background:var(--navy-deep);color:#fff;padding:38px 0;}
+  .head-inner{max-width:820px;margin:0 auto;padding:0 20px;}
+  .brand{display:flex;align-items:center;gap:12px;margin-bottom:18px;}
+  .brand .name{font-size:20px;font-weight:800;letter-spacing:.5px;}
+  .brand .name .ai{color:var(--copper);}
+  header h1{margin:0 0 8px;font-size:26px;font-weight:800;}
+  header p{margin:0;color:rgba(255,255,255,.72);font-size:15px;max-width:640px;}
+  .intro{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:22px 0;font-size:14.5px;}
+  .intro b{color:var(--navy);}
+  .intro ul{margin:10px 0 0;padding-left:20px;} .intro li{margin:4px 0;}
+  .section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin:16px 0;}
+  .section h2{margin:0 0 4px;font-size:18px;color:var(--navy);display:flex;align-items:center;gap:10px;}
+  .section .num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:var(--copper);color:var(--navy-deep);font-size:13px;font-weight:800;flex:0 0 auto;}
+  .section .sub{margin:0 0 16px 36px;color:var(--muted);font-size:13.5px;}
+  .field{margin:0 0 16px;}
+  .field label{display:block;font-weight:600;color:var(--navy);font-size:14px;margin-bottom:5px;}
+  .field .hint{color:var(--muted);font-weight:400;font-size:12.5px;}
+  .field .current{background:#f1f5f9;border-left:3px solid var(--copper-light);padding:6px 10px;border-radius:6px;font-size:12.5px;color:#475569;margin:4px 0 7px;}
+  .field .current em{color:#94a3b8;}
+  input[type=text], textarea{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:9px;font:inherit;font-size:14px;color:var(--text);background:#fff;transition:border-color .15s, box-shadow .15s;}
+  input[type=text]:focus, textarea:focus{outline:none;border-color:var(--copper);box-shadow:0 0 0 3px rgba(200,135,62,.18);}
+  textarea{resize:vertical;min-height:70px;}
+  .photos-note{background:#fff8ee;border:1px solid var(--copper);border-radius:12px;padding:18px 20px;font-size:14px;}
+  .photos-note b{color:var(--copper-dark);}
+  .photos-note ul{margin:10px 0 0;padding-left:20px;} .photos-note li{margin:6px 0;}
+  .priority{display:inline-block;background:var(--copper);color:var(--navy-deep);font-size:11px;font-weight:800;padding:2px 8px;border-radius:6px;margin-left:8px;vertical-align:middle;}
+  .actions{position:sticky;bottom:0;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:14px 20px;margin:24px -20px 0;display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:center;}
+  button{cursor:pointer;font:inherit;font-weight:700;font-size:14px;border:none;border-radius:10px;padding:12px 22px;transition:all .15s;}
+  .btn-primary{background:var(--copper);color:var(--navy-deep);} .btn-primary:hover{background:var(--copper-light);}
+  .btn-ghost{background:#eef2f7;color:var(--navy);} .btn-ghost:hover{background:#e2e8f0;}
+  .saved{font-size:12.5px;color:var(--muted);width:100%;text-align:center;margin-top:2px;}
+  .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:11px 20px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:all .25s;}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+  footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:26px;}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px;} @media(max-width:560px){.two{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<header>
+  <div class="head-inner">
+    <div class="brand">
+      <svg width="30" height="30" viewBox="0 0 64 64" fill="none">
+        <g stroke="#5B7A9E" stroke-width="3.4" stroke-linecap="round"><line x1="18" y1="13" x2="18" y2="51"/><line x1="18" y1="32" x2="44" y2="13"/><line x1="18" y1="32" x2="45" y2="51"/></g>
+        <g fill="#E0A85C"><circle cx="18" cy="13" r="4.6"/><circle cx="18" cy="51" r="4.6"/><circle cx="44" cy="13" r="4.6"/><circle cx="45" cy="51" r="4.6"/></g>
+        <circle cx="18" cy="32" r="5.6" fill="#fff"/><circle cx="18" cy="32" r="2.4" fill="#C8873E"/>
+      </svg>
+      <span class="name">KRALOVEC<span class="ai"> AI</span></span>
+    </div>
+    <h1>Website Content — Round 2</h1>
+    <p>Thank you for the first round! Your website is already live. To finish it and make it truly yours,
+       we just need the few remaining items below — most importantly, your photos.</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="intro">
+    <b>Same as before:</b>
+    <ul>
+      <li>Fill in the boxes (saved automatically), then click <b>“Copy all answers”</b> or <b>“Download answers”</b> and send it back to us.</li>
+      <li><b>Photos are the top priority</b> — they replace the temporary stock images and make the biggest difference. See section 1.</li>
+    </ul>
+  </div>
+
+  <!-- 1. PHOTOS -->
+  <div class="section">
+    <h2><span class="num">1</span> Photos &amp; Logo <span class="priority">TOP PRIORITY</span></h2>
+    <p class="sub">Please send these to us as separate image files (email / WeTransfer / Google Drive).</p>
+    <div class="photos-note">
+      <b>We need image files for:</b>
+      <ul>
+        <li><b>Your logo</b> — if you have one (PNG or SVG, ideally transparent background). If not, we'll keep the one we designed.</li>
+        <li><b>Product photos</b> — several clear images for each product category you sell.</li>
+        <li><b>Office / warehouse</b> — real photos of your premises or operations.</li>
+        <li><b>Team / founder</b> — optional, but adds a lot of trust.</li>
+        <li>Any <b>partner / supplier</b> or shipping photos you're happy to show.</li>
+      </ul>
+    </div>
+    <div class="field" style="margin-top:14px">
+      <label>Where will you send the photos? <span class="hint">(so we can watch for them)</span></label>
+      <input type="text" data-label="Photos sent via" placeholder="e.g. by email / a WeTransfer link / Google Drive folder…">
+    </div>
+  </div>
+
+  <!-- 2. PRODUCTS -->
+  <div class="section">
+    <h2><span class="num">2</span> Product Categories</h2>
+    <p class="sub">The website currently shows 6 generic categories. Tell us your real product ranges.</p>
+    <div class="current" style="margin-left:0">Current (placeholder): <em>Electronics &amp; Gadgets · Home &amp; Living · Industrial Supplies · Auto Parts · Textiles &amp; Apparel · Custom &amp; OEM</em></div>
+    <div class="field">
+      <label>Your real product categories <span class="hint">— list each with a one-line description</span></label>
+      <textarea data-label="Product categories" style="min-height:150px" placeholder="e.g.
+1) Consumer electronics — phones, chargers, audio, small gadgets
+2) Home &amp; kitchen — cookware, storage, décor
+3) …"></textarea>
+    </div>
+    <div class="field">
+      <label>Best-selling / flagship products to highlight? <span class="hint">(optional)</span></label>
+      <textarea data-label="Flagship products"></textarea>
+    </div>
+  </div>
+
+  <!-- 3. MARKETS -->
+  <div class="section">
+    <h2><span class="num">3</span> The 12 Markets</h2>
+    <p class="sub">You told us you serve 12 markets — please list which countries, so we can show them.</p>
+    <div class="current" style="margin-left:0">Currently shown: <em>Ukraine, Poland, Germany, France, Spain, Italy (6 of them)</em></div>
+    <div class="field">
+      <label>All countries you serve <span class="hint">— list all 12 (or however many)</span></label>
+      <textarea data-label="Countries served (full list)" placeholder="e.g. Ukraine, Poland, Germany, France, Spain, Italy, Czech Republic, Slovakia, Romania, Hungary, Netherlands, Lithuania…"></textarea>
+    </div>
+  </div>
+
+  <!-- 4. WHY US -->
+  <div class="section">
+    <h2><span class="num">4</span> Why Customers Choose You</h2>
+    <p class="sub">Your real selling points — what makes Kralovec AI better than buying direct from Asia.</p>
+    <div class="current" style="margin-left:0">Current (generic): <em>European legal entity · Customs &amp; import handled · Quality control · Flexible &amp; multilingual</em></div>
+    <div class="field">
+      <label>Your key advantages <span class="hint">— 3 to 5 points in your own words</span></label>
+      <textarea data-label="Key advantages" style="min-height:120px" placeholder="e.g. AI-powered sourcing that finds the best price fast; in-house quality inspection; own EU warehouse; flexible payment terms; 20 years of trade experience…"></textarea>
+    </div>
+  </div>
+
+  <!-- 5. TAGLINE & BRAND -->
+  <div class="section">
+    <h2><span class="num">5</span> Tagline &amp; Brand</h2>
+    <div class="field">
+      <label>Your preferred tagline / slogan <span class="hint">(one short line, shown at the very top)</span></label>
+      <div class="current">Currently: <em>“Your bridge from China to Europe”</em></div>
+      <input type="text" data-label="Tagline">
+    </div>
+    <div class="field">
+      <label>Preferred brand colours <span class="hint">(optional)</span></label>
+      <div class="current">Currently: <em>navy blue + copper/gold</em></div>
+      <input type="text" data-label="Brand colours">
+    </div>
+  </div>
+
+  <!-- 6. LINKS -->
+  <div class="section">
+    <h2><span class="num">6</span> Social &amp; Links</h2>
+    <p class="sub">Any online profiles we should link to.</p>
+    <div class="two">
+      <div class="field"><label>LinkedIn</label><input type="text" data-label="LinkedIn"></div>
+      <div class="field"><label>Facebook</label><input type="text" data-label="Facebook"></div>
+      <div class="field"><label>Instagram</label><input type="text" data-label="Instagram"></div>
+      <div class="field"><label>Other (marketplace, catalogue, etc.)</label><input type="text" data-label="Other links"></div>
+    </div>
+    <div class="field">
+      <label>Anything else you'd like added or changed on the website?</label>
+      <textarea data-label="Anything else"></textarea>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="btn-primary" onclick="copyAll()">📋 Copy all answers</button>
+    <button class="btn-ghost" onclick="downloadAll()">⬇ Download answers (.txt)</button>
+    <button class="btn-ghost" onclick="clearAll()">Clear form</button>
+    <div class="saved" id="savedNote"></div>
+  </div>
+  <footer>Kralovec AI · Website content — Round 2 · Thank you!</footer>
+</div>
+
+<div class="toast" id="toast"></div>
+<script>
+  const KEY='kralovec_content_form_r2';
+  const fields=()=>Array.from(document.querySelectorAll('[data-label]'));
+  function save(){const d={};fields().forEach((el,i)=>d[i]=el.value);localStorage.setItem(KEY,JSON.stringify(d));document.getElementById('savedNote').textContent='✓ Your answers are saved automatically in this browser';}
+  function restore(){try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');fields().forEach((el,i)=>{if(d[i]!==undefined)el.value=d[i];});}catch(e){}}
+  fields().forEach(el=>el.addEventListener('input',save));
+  function buildText(){let out='KRALOVEC AI — WEBSITE CONTENT (ROUND 2)\n\n';let last='';fields().forEach(el=>{const sec=el.closest('.section');const title=sec?sec.querySelector('h2').innerText.trim().replace(/\s+/g,' '):'';if(title&&title!==last){out+='\n=== '+title+' ===\n';last=title;}const v=(el.value||'').trim();out+=el.getAttribute('data-label')+': '+(v||'(not provided)')+'\n';});return out;}
+  function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}
+  function copyAll(){const t=buildText();navigator.clipboard.writeText(t).then(()=>toast('Copied! Paste it into an email and send it to us.'),()=>{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast('Copied! Paste it into an email and send it to us.');});}
+  function downloadAll(){const b=new Blob([buildText()],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='Kralovec-Website-Content-Round2.txt';a.click();URL.revokeObjectURL(a.href);toast('Downloaded — please send the file back to us.');}
+  function clearAll(){if(!confirm('Clear all your answers?'))return;fields().forEach(el=>el.value='');localStorage.removeItem(KEY);document.getElementById('savedNote').textContent='';toast('Form cleared.');}
+  restore();
+</script>
+</body>
+</html>
